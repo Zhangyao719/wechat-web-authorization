@@ -64,28 +64,28 @@
                 });
                 return obj;
             },
-            // 获取微信授权 code 并跳转对应平台
+            // 获取微信授权 code 并跳转对应页面
             getCode() {
                 console.log('location.href: ', window.location.href);
                 const { platform, code } = this.getUrlSearchParams();
 
                 switch (platform) {
-                    // 返回小程序网页授权处理页面
-                    case 'wx-webAuth':
+                    // 1. 返回小程序中的 aa 页面
+                    case 'aa':
                         // https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html
                         wx.miniProgram.redirectTo({
-                            url: '/pages/common/web-auth/index?code=' + code,
+                            url: '/pages/common/aa/index?code=' + code,
                         });
                         break;
-                    // 返回小程序服务号处理页面
-                    case 'wx-service':
+                    // 2. 返回小程序中的 bb 页面
+                    case 'bb':
                         wx.miniProgram.redirectTo({
-                            url: '/pages/common/service-openid/index?code=' + code,
+                            url: '/pages/common/bb/index?code=' + code,
                         });
                         break;
-                    // 返回年会抽奖平台
-                    case 'choujiang':
-                        window.location.href = 'https://szh.jshkxcl.cn:8000/user/sign-in?code=' + code;
+                    // 3. 也可以跳转到 web 页面
+                    case 'cc':
+                        window.location.href = 'https://your.web.com/login?code=' + code;
                         break;
                     default:
                         break;
